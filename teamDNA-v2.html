@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>teamDNA v2 Founder Operating System</title>
+<style>
+  :root {
+    --bg-base: #050711;
+    --bg-elevated: #080b16;
+    --accent: #5a7bff;
+    --success: #4fd1a5;
+    --warning: #ffc857;
+    --danger: #ff5a7b;
+    --text-main: #ffffff;
+    --text-muted: #8b949e;
+  }
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.5;
+  }
+  .container { max-width: 1280px; margin: 0 auto; }
+  section { margin-bottom: 40px; background: var(--bg-elevated); padding: 20px; border-radius: 14px; border: 1px solid #1f2937; }
+  h1, h2, h3 { margin-top: 0; }
+  .wow-badge { position: absolute; top: 20px; right: 20px; background: linear-gradient(45deg, var(--accent), var(--success)); padding: 5px 15px; border-radius: 999px; font-size: 0.8rem; font-weight: bold; }
+  .hero { position: relative; overflow: hidden; padding: 40px 20px; }
+  .hero::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(90,123,255,0.1) 0%, transparent 50%); mix-blend-mode: screen; pointer-events: none; }
+  .chip { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; margin-right: 8px; margin-bottom: 8px; border: 1px solid #374151; }
+  .chip.now { border-color: var(--success); color: var(--success); }
+  .chip.next { border-color: var(--warning); color: var(--warning); }
+  .chip.later { border-color: var(--text-muted); color: var(--text-muted); }
+  .chip.archive { border-color: var(--danger); color: var(--danger); }
+  .wow-glow { border-color: var(--warning); box-shadow: 0 0 40px rgba(255,200,87,0.2); }
+  .uncertainty-chip { background: rgba(255,200,87,0.1); color: var(--warning); border: 1px solid var(--warning); }
+  .bullet-confirmed { color: var(--success); }
+  .bullet-uncertain { color: var(--warning); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: var(--bg-base); padding: 15px; border-radius: 14px; border: 1px solid #374151; cursor: pointer; transition: transform 0.2s; }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .panel { display: none; background: var(--bg-base); padding: 20px; border-radius: 14px; border: 1px solid var(--accent); margin-top: 20px; }
+  .panel.active { display: block; }
+  input, button, textarea { background: var(--bg-base); border: 1px solid #374151; color: var(--text-main); padding: 10px; border-radius: 8px; font-family: inherit; }
+  button { cursor: pointer; background: var(--accent); border: none; font-weight: bold; }
+  button:hover { opacity: 0.9; }
+  .filter-btn { background: transparent; border: 1px solid #374151; border-radius: 999px; padding: 5px 15px; margin-right: 10px; color: var(--text-muted); }
+  .filter-btn[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- 1. Hero / Identity Command Header -->
+  <section class="hero" id="hero">
+    <div class="wow-badge">✦ Founder Command Center</div>
+    <h1>teamDNA v2</h1>
+    <p>The Autonomous Agent Lab, Miami Beach, FL</p>
+    <p class="text-muted">Operator: Vinny Gilberti</p>
+  </section>
+
+  <!-- 2. Session Signals -->
+  <section id="signals">
+    <h2>Session Signals</h2>
+    <div id="signals-content"></div>
+  </section>
+
+  <!-- 3. Gap Analysis -->
+  <section id="gap">
+    <h2>Gap Analysis</h2>
+    <div id="gap-content"></div>
+  </section>
+
+  <!-- 4. Priority War Room -->
+  <section id="war-room">
+    <h2>Priority War Room</h2>
+    <div class="filters">
+      <button class="filter-btn" aria-pressed="true" onclick="setFilter('NOW')">Focus: fastest path to cash</button>
+      <button class="filter-btn" aria-pressed="false" onclick="setFilter('NEXT')">Focus: infra that compounds</button>
+    </div>
+    <div class="grid" id="war-room-grid"></div>
+  </section>
+
+  <!-- 5. Full Project Encyclopedia -->
+  <section id="encyclopedia">
+    <h2>Full Project Encyclopedia</h2>
+    <div class="grid" id="encyclopedia-grid"></div>
+  </section>
+
+  <!-- 6. Revenue Architecture Map -->
+  <section id="revenue">
+    <h2>Revenue Architecture Map</h2>
+    <div class="grid" id="revenue-grid"></div>
+  </section>
+
+  <!-- 7. Project Atlas -->
+  <section id="atlas">
+    <h2>Project Atlas</h2>
+    <div class="grid" id="atlas-grid"></div>
+  </section>
+
+  <!-- 8. Execution Timeline -->
+  <section id="timeline">
+    <h2>Execution Timeline</h2>
+    <div id="timeline-content"></div>
+  </section>
+
+  <!-- 9. BBOY Spawn Queue -->
+  <section id="bboy">
+    <h2>BBOY Spawn Queue</h2>
+    <form id="bboy-form" onsubmit="spawnTask(event)">
+      <input type="text" id="bboy-task" placeholder="Enter new task..." required style="width: 70%; margin-right: 10px;">
+      <button type="submit">Spawn Task</button>
+    </form>
+    <ul id="bboy-list" style="margin-top: 20px; list-style: none; padding: 0;"></ul>
+  </section>
+
+  <!-- 10. Operator Briefing Panel -->
+  <section id="briefing">
+    <h2>Operator Briefing Panel</h2>
+    <div id="briefing-content" class="panel">Select a project to view details.</div>
+  </section>
+</div>
+
+<script>
+const projects = [
+  { name: "The Autonomous Agent Lab", category: "brand", status: "Active", revenue_score: 3, completion_score: 3, priority_lane: "NEXT", why_it_matters: "Brand container for all future operations and authority building.", current_blocker: "Finalizing core messaging and visual identity.", next_action: "Publish manifesto and launch landing page.", dependencies: [], proof_artifacts: ["Domain secured", "Logo drafted"], uncertainty_flags: ["Exact launch date"] },
+  { name: "RevenueOS v1.0", category: "dashboard", status: "In Progress", revenue_score: 5, completion_score: 2, priority_lane: "NOW", why_it_matters: "Primary cash wedge. Immediate revenue generation tool.", current_blocker: "Data integration with existing CRM.", next_action: "Complete API connections.", dependencies: [], proof_artifacts: ["Wireframes approved"], uncertainty_flags: ["Client adoption rate"] },
+  { name: "Lead Rescue", category: "offer", status: "Active", revenue_score: 5, completion_score: 2, priority_lane: "NOW", why_it_matters: "High-ticket offer to recover lost leads for clients.", current_blocker: "Refining the outreach script.", next_action: "A/B test initial campaigns.", dependencies: ["RevenueOS v1.0"], proof_artifacts: ["Initial client list"], uncertainty_flags: ["Conversion rate"] },
+  { name: "Digital Assistants Service Layer", category: "service", status: "Active", revenue_score: 5, completion_score: 3, priority_lane: "NOW", why_it_matters: "Scalable service offering for enterprise clients.", current_blocker: "Hiring prompt engineers.", next_action: "Post job descriptions.", dependencies: [], proof_artifacts: ["Service blueprint"], uncertainty_flags: ["Time to hire"] },
+  { name: "Unified Free-Tier Ops Dashboard", category: "dashboard", status: "Planning", revenue_score: 3, completion_score: 2, priority_lane: "NEXT", why_it_matters: "Lead magnet and entry point for the ecosystem.", current_blocker: "Defining feature limits.", next_action: "Finalize free-tier scope.", dependencies: ["RevenueOS v1.0"], proof_artifacts: [], uncertainty_flags: ["Server costs at scale"] },
+  { name: "LangGraph Agent Framework", category: "framework", status: "Development", revenue_score: 3, completion_score: 2, priority_lane: "NEXT", why_it_matters: "Core infrastructure for complex agent workflows.", current_blocker: "State management bugs.", next_action: "Refactor state machine.", dependencies: [], proof_artifacts: ["Architecture doc"], uncertainty_flags: ["Performance under load"] },
+  { name: "Agent Observability Stack", category: "observability", status: "Planning", revenue_score: 3, completion_score: 1, priority_lane: "NEXT", why_it_matters: "Crucial for monitoring and debugging agent behavior.", current_blocker: "Selecting the right telemetry tools.", next_action: "Evaluate Datadog vs custom ELK.", dependencies: ["LangGraph Agent Framework"], proof_artifacts: [], uncertainty_flags: ["Integration complexity"] },
+  { name: "teamDNA Dashboard", category: "dashboard", status: "Refining", revenue_score: 4, completion_score: 4, priority_lane: "NEXT", why_it_matters: "Internal OS for managing all projects and operations.", current_blocker: "UI polish and final data wiring.", next_action: "Deploy v2.", dependencies: [], proof_artifacts: ["v1 deployed", "v2 wireframes"], uncertainty_flags: [] }
+];
+
+const revenueMeta = {
+  "The Autonomous Agent Lab": { core: false, monetizationPath: "Brand Equity", valueBand: "High", clients: "N/A" },
+  "RevenueOS v1.0": { core: true, monetizationPath: "SaaS Subscriptions", valueBand: "$500-$2k/mo", clients: "B2B Sales Teams" },
+  "Lead Rescue": { core: true, monetizationPath: "Performance Fee", valueBand: "$5k-$10k/deal", clients: "High-Ticket Services" },
+  "Digital Assistants Service Layer": { core: true, monetizationPath: "Retainer", valueBand: "$2k-$5k/mo", clients: "Enterprise" },
+  "Unified Free-Tier Ops Dashboard": { core: false, monetizationPath: "Lead Gen", valueBand: "Free", clients: "SMBs" },
+  "LangGraph Agent Framework": { core: false, monetizationPath: "IP / Licensing", valueBand: "Variable", clients: "Internal/Devs" },
+  "Agent Observability Stack": { core: false, monetizationPath: "Value Add", valueBand: "Included", clients: "Enterprise" },
+  "teamDNA Dashboard": { core: false, monetizationPath: "Internal Efficiency", valueBand: "N/A", clients: "Internal" }
+};
+
+let currentFilter = 'NOW';
+
+function renderUncertainty(flags) {
+  if (!flags || flags.length === 0) return '';
+  return `<span class="chip uncertainty-chip">⚠ Estimated · not confirmed: ${flags.join(', ')}</span>`;
+}
+
+function renderCard(p) {
+  const laneClass = p.priority_lane.toLowerCase();
+  const glowClass = p.priority_lane === 'NOW' ? 'wow-glow' : '';
+  return `
+    <div class="card ${glowClass}" onclick="showBriefing('${p.name}')" tabindex="0" onkeypress="if(event.key==='Enter') showBriefing('${p.name}')">
+      <h3>${p.name}</h3>
+      <span class="chip ${laneClass}">${p.priority_lane}</span>
+      <span class="chip">${p.category}</span>
+      <p><strong>Rev Score:</strong> ${p.revenue_score}/5 | <strong>Done:</strong> ${p.completion_score}/5</p>
+      <p class="text-muted" style="font-size:0.9rem">${p.next_action}</p>
+      ${renderUncertainty(p.uncertainty_flags)}
+    </div>
+  `;
+}
+
+function renderWarRoom() {
+  const grid = document.getElementById('war-room-grid');
+  const filtered = projects.filter(p => {
+    if (currentFilter === 'NOW') return p.priority_lane === 'NOW';
+    return p.priority_lane === 'NEXT' || p.priority_lane === 'LATER';
+  });
+  grid.innerHTML = filtered.map(renderCard).join('');
+}
+
+function setFilter(filter) {
+  currentFilter = filter;
+  const btns = document.querySelectorAll('.filter-btn');
+  btns[0].setAttribute('aria-pressed', filter === 'NOW');
+  btns[1].setAttribute('aria-pressed', filter === 'NEXT');
+  renderWarRoom();
+}
+
+function renderEncyclopedia() {
+  document.getElementById('encyclopedia-grid').innerHTML = projects.map(renderCard).join('');
+}
+
+function renderRevenue() {
+  const grid = document.getElementById('revenue-grid');
+  grid.innerHTML = projects.map(p => {
+    const meta = revenueMeta[p.name];
+    return `
+      <div class="card" onclick="showBriefing('${p.name}')" tabindex="0">
+        <h3>${p.name}</h3>
+        <p><strong>Core Offer:</strong> ${meta.core ? 'Yes' : 'No'}</p>
+        <p><strong>Path:</strong> ${meta.monetizationPath}</p>
+        <p><strong>Value:</strong> ${meta.valueBand}</p>
+        <p><strong>Clients:</strong> ${meta.clients}</p>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAtlas() {
+  document.getElementById('atlas-grid').innerHTML = projects.map(renderCard).join('');
+}
+
+function showBriefing(name) {
+  const p = projects.find(x => x.name === name);
+  const meta = revenueMeta[name];
+  const panel = document.getElementById('briefing-content');
+  panel.classList.add('active');
+  
+  const proofHtml = p.proof_artifacts.length ? p.proof_artifacts.map(a => `<li class="bullet-confirmed">✓ ${a}</li>`).join('') : '<li class="bullet-uncertain">? (unsurfaced)</li>';
+  
+  panel.innerHTML = `
+    <h3>${p.name} <span class="chip ${p.priority_lane.toLowerCase()}">${p.priority_lane}</span></h3>
+    <p><strong>Why it matters:</strong> ${p.why_it_matters}</p>
+    <p><strong>Current Blocker:</strong> ${p.current_blocker}</p>
+    <p><strong>Next Action:</strong> ${p.next_action}</p>
+    <p><strong>Dependencies:</strong> ${p.dependencies.length ? p.dependencies.join(', ') : 'None'}</p>
+    <h4>Proof Artifacts:</h4>
+    <ul>${proofHtml}</ul>
+    ${renderUncertainty(p.uncertainty_flags)}
+  `;
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function spawnTask(e) {
+  e.preventDefault();
+  const input = document.getElementById('bboy-task');
+  const list = document.getElementById('bboy-list');
+  const li = document.createElement('li');
+  li.style.padding = '10px';
+  li.style.borderBottom = '1px solid #374151';
+  li.innerHTML = `[SPAWNED] ${input.value} <span style="float:right; color:var(--text-muted); font-size:0.8rem;">Just now</span>`;
+  list.prepend(li);
+  input.value = '';
+}
+
+function initDashboard() {
+  document.getElementById('signals-content').innerHTML = '<p>All systems nominal. Focus on NOW lane.</p>';
+  document.getElementById('gap-content').innerHTML = '<p>Primary gap: Service layer hiring vs Lead Rescue demand.</p>';
+  document.getElementById('timeline-content').innerHTML = '<p>Q2 Focus: Scale RevenueOS v1.0 and Lead Rescue. Q3 Focus: Agent Observability.</p>';
+  
+  renderWarRoom();
+  renderEncyclopedia();
+  renderRevenue();
+  renderAtlas();
+}
+
+document.addEventListener('DOMContentLoaded', initDashboard);
+</script>
+</body>
+</html>
